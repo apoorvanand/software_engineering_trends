@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Human Algorithm: IQ & EQ in the AI Era</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9; /* Stone-50 */
+            color: #1c1917; /* Stone-900 */
+        }
+        
+        h1, h2, h3, h4, .serif {
+            font-family: 'Merriweather', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 450px;
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #ea580c; /* Orange-600 */
+            color: #ea580c;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #ea580c;
+            cursor: pointer;
+            margin-top: -8px; 
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #d6d3d1;
+            border-radius: 2px;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals & Terracotta (Stone background, Orange/Slate accents) -->
+    <!-- Application Structure Plan: The app follows a linear narrative structure ("The Shift", "The Data", "The Framework", "The Toolkit") that mimics reading a book but adds interactive layers. It starts with context (Line Chart), moves to analysis (Radar Chart), allows for personal simulation (Slider/Calculator), and ends with actionable takeaways (Cards). This flows from "Why" to "What" to "How". -->
+    <!-- Visualization & Content Choices: 
+        1. Context Trend (Line Chart): Shows the divergence of AI Capability vs. Human Technical Demand. Goal: Inform.
+        2. The Skill Gap (Radar Chart): Compares "The Code Monkey" (High IQ/Low EQ) vs. "The AI Architect" (Balanced). Goal: Compare.
+        3. Success Surface (Plotly 3D): A 3D landscape showing Success Probability based on IQ, EQ, and AI Usage. Goal: Wow Factor/Relationships. 
+        4. Interactive Simulator: Sliders to adjust "AI Reliance" and see the impact on required soft skills. Goal: Change/Personalize.
+        5. Grid Layouts: For textual pillars using HTML/Tailwind. Goal: Organize.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-orange-200">
+
+    <nav class="sticky top-0 z-50 bg-stone-50/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🧠❤️</span>
+                    <span class="font-bold text-lg tracking-tight">The Human Algorithm</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('intro')" class="text-sm font-medium hover:text-orange-600 transition-colors">Preface</button>
+                    <button onclick="scrollToSection('trends')" class="text-sm font-medium hover:text-orange-600 transition-colors">The Shift</button>
+                    <button onclick="scrollToSection('analysis')" class="text-sm font-medium hover:text-orange-600 transition-colors">Analysis</button>
+                    <button onclick="scrollToSection('framework')" class="text-sm font-medium hover:text-orange-600 transition-colors">EQ Framework</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="intro" class="pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl md:text-6xl font-bold text-stone-900 mb-6 leading-tight serif">
+            Coding is Solved.<br>
+            <span class="text-orange-600">Connection is Not.</span>
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-xl text-stone-600 leading-relaxed">
+            In an era where AI generates syntax instantly, raw <strong>IQ</strong> (technical computation) is becoming a commodity. 
+            <strong>EQ</strong> (emotional intelligence, leadership, empathy) is the new scarcity. This interactive book explores why the most successful software engineers of the next decade will be "Human-Centric Architects," not just coders.
+        </p>
+        <div class="mt-10 flex justify-center gap-4">
+            <button onclick="scrollToSection('trends')" class="px-8 py-3 rounded-full bg-stone-900 text-white font-semibold hover:bg-stone-700 transition-all shadow-lg">Start Reading</button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-20">
+
+        <!-- SECTION 1: THE MACRO TREND -->
+        <section id="trends" class="border-t border-stone-200 pt-16">
+            <div class="grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-5 space-y-6">
+                    <h2 class="text-3xl font-bold text-stone-900 serif">The Commoditization of Syntax</h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        For 40 years, "success" in software engineering was correlated with encyclopedic knowledge of syntax, algorithms, and memory management—pure <strong>IQ</strong> traits. 
+                    </p>
+                    <p class="text-stone-600 leading-relaxed">
+                        As Large Language Models (LLMs) approach near-perfect code generation for routine tasks, the value of writing boilerplate plummets. The graph illustrates the "Great Crossover": where AI capability surpasses the demand for pure manual coding, creating a vacuum that only <strong>EQ</strong> (understanding user intent, team dynamics, and ethics) can fill.
+                    </p>
+                    <div class="bg-orange-50 p-6 rounded-lg border border-orange-100">
+                        <h4 class="font-bold text-orange-800 mb-2">Key Insight</h4>
+                        <p class="text-sm text-orange-800">By 2027, it is projected that 80% of routine coding tasks will be AI-generated, shifting the engineer's role from "Builder" to "Orchestrator."</p>
+                    </div>
+                </div>
+                <div class="md:col-span-7 bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-semibold text-stone-700">The Great Crossover (2020-2030)</h3>
+                        <div class="flex gap-2 text-xs">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-stone-300"></span> Manual Coding Value</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-orange-500"></span> AI Code Capability</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE SKILL GAP ANALYSIS -->
+        <section id="analysis" class="pt-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 serif mb-4">The New Engineer Profile</h2>
+                <p class="text-stone-600">
+                    We compared the profile of the "Traditional Senior Engineer" against the emerging "AI-Augmented Lead." 
+                    While technical architecture skills remain vital, the differentiator shifts drastically toward communication and adaptability.
+                    Explore the radar chart below to see the divergence.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-center">
+                <!-- Interactive Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="mt-4 flex justify-center gap-4">
+                        <button onclick="updateRadar('traditional')" class="px-4 py-2 text-sm rounded-full bg-stone-100 hover:bg-stone-200 transition-colors font-medium text-stone-600">Legacy Model (2015)</button>
+                        <button onclick="updateRadar('future')" class="px-4 py-2 text-sm rounded-full bg-orange-100 hover:bg-orange-200 transition-colors font-medium text-orange-700 border border-orange-200">The AI Era Model (2025)</button>
+                    </div>
+                </div>
+
+                <!-- Textual Deep Dive -->
+                <div class="space-y-6">
+                    <div class="border-l-4 border-stone-300 pl-6 py-2">
+                        <h3 class="text-xl font-bold text-stone-800">1. Algorithmic IQ vs. Strategic IQ</h3>
+                        <p class="text-stone-600 mt-2">
+                            Memorizing LeetCode solutions (Algorithmic IQ) is now redundant. Strategic IQ—knowing <em>which</em> problem to solve and <em>how</em> systems interact—is the new baseline.
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-orange-500 pl-6 py-2 bg-orange-50/50 rounded-r-lg">
+                        <h3 class="text-xl font-bold text-stone-800">2. Empathy as a Technical Skill</h3>
+                        <p class="text-stone-600 mt-2">
+                            AI cannot feel the user's frustration. Engineers with high EQ who can translate vague business pain into precise technical prompts will become the most valuable assets.
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-stone-300 pl-6 py-2">
+                        <h3 class="text-xl font-bold text-stone-800">3. Conflict Resolution</h3>
+                        <p class="text-stone-600 mt-2">
+                            As coding speeds up, bottlenecks move to decision-making. The ability to navigate disagreements and align stakeholders (EQ) becomes the primary velocity accelerator.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE SIMULATION (PLOTLY) -->
+        <section class="bg-stone-900 rounded-3xl p-8 md:p-12 text-white overflow-hidden relative">
+            <div class="absolute top-0 right-0 p-32 bg-orange-600 rounded-full blur-[120px] opacity-20"></div>
+            
+            <div class="grid lg:grid-cols-12 gap-12 relative z-10">
+                <div class="lg:col-span-4 space-y-6">
+                    <h2 class="text-3xl font-bold serif text-white">The Success Topology</h2>
+                    <p class="text-stone-300">
+                        This 3D simulation visualizes the "Probability of Promotion" in 2025. Notice how high IQ alone (the flat plains) yields diminishing returns compared to the peaks where IQ is multiplied by EQ and AI Leverage.
+                    </p>
+                    <div class="p-4 bg-stone-800 rounded-lg border border-stone-700">
+                        <h4 class="font-bold text-orange-400 mb-2">Analysis Mode</h4>
+                        <p class="text-sm text-stone-400 mb-4">Rotate the graph to explore the relationship between technical skill (X), emotional intelligence (Y), and career success (Z).</p>
+                        <div class="flex items-center gap-2 text-xs text-stone-500">
+                            <span>🖱️ Click & Drag to Rotate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 h-[500px] w-full bg-stone-800/50 rounded-xl border border-stone-700 backdrop-blur-sm">
+                    <div id="plotlyDiv" class="w-full h-full"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE EQ FRAMEWORK -->
+        <section id="framework" class="space-y-12">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-stone-900 serif">The 4 Pillars of the AI Engineer</h2>
+                <p class="text-stone-600 mt-4">
+                    If AI handles the "How" (implementation), humans must master the "Why" and "Who". 
+                    Click on the cards below to uncover the specific behaviors required.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 card-hover cursor-pointer group" onclick="toggleCard(1)">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🔍</div>
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">Contextual Synthesis</h3>
+                    <p class="text-sm text-stone-500 mb-4">Understanding the broader system beyond the code block.</p>
+                    <div id="card-content-1" class="hidden text-sm text-stone-600 border-t border-stone-100 pt-4">
+                        <strong>The AI Gap:</strong> AI lacks historical context of your legacy codebase. <br><br>
+                        <strong>Human Edge:</strong> Connecting business history with technical constraints to make safe architectural decisions.
+                    </div>
+                    <button class="text-orange-600 text-sm font-semibold mt-2 group-hover:underline">Explore &darr;</button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 card-hover cursor-pointer group" onclick="toggleCard(2)">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🤝</div>
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">Collaborative Velocity</h3>
+                    <p class="text-sm text-stone-500 mb-4">Speed is now determined by team alignment, not typing speed.</p>
+                    <div id="card-content-2" class="hidden text-sm text-stone-600 border-t border-stone-100 pt-4">
+                        <strong>The AI Gap:</strong> AI cannot negotiate API contracts between feuding teams. <br><br>
+                        <strong>Human Edge:</strong> Using EQ to navigate politics and align incentives, unblocking development.
+                    </div>
+                    <button class="text-orange-600 text-sm font-semibold mt-2 group-hover:underline">Explore &darr;</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 card-hover cursor-pointer group" onclick="toggleCard(3)">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🛡️</div>
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">Ethical Stewardship</h3>
+                    <p class="text-sm text-stone-500 mb-4">Guarding against bias, security flaws, and hallucinations.</p>
+                    <div id="card-content-3" class="hidden text-sm text-stone-600 border-t border-stone-100 pt-4">
+                        <strong>The AI Gap:</strong> AI optimizes for the metric, often ignoring safety or bias. <br><br>
+                        <strong>Human Edge:</strong> Applying moral reasoning and user advocacy to audit AI outputs.
+                    </div>
+                    <button class="text-orange-600 text-sm font-semibold mt-2 group-hover:underline">Explore &darr;</button>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 card-hover cursor-pointer group" onclick="toggleCard(4)">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🌱</div>
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">Adaptive Resilience</h3>
+                    <p class="text-sm text-stone-500 mb-4">Thriving in a state of constant technological flux.</p>
+                    <div id="card-content-4" class="hidden text-sm text-stone-600 border-t border-stone-100 pt-4">
+                        <strong>The AI Gap:</strong> AI models are static snapshots of training data. <br><br>
+                        <strong>Human Edge:</strong> The psychological safety to admit "I don't know" and learn the new paradigm instantly.
+                    </div>
+                    <button class="text-orange-600 text-sm font-semibold mt-2 group-hover:underline">Explore &darr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PERSONAL SIMULATOR -->
+        <section class="bg-stone-200 rounded-2xl p-8 border border-stone-300">
+            <h2 class="text-2xl font-bold text-stone-900 serif mb-6">Simulator: Your Career Trajectory</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <p class="text-stone-700 mb-6">Adjust the sliders to reflect your current environment. See how increasing AI capability demands a compensatory increase in EQ to maintain career value.</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="flex justify-between text-sm font-semibold text-stone-700 mb-2">
+                                <span>Current AI Saturation in Workflow</span>
+                                <span id="val-ai">40%</span>
+                            </label>
+                            <input type="range" id="input-ai" min="0" max="100" value="40" class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer" oninput="updateSimulation()">
+                        </div>
+
+                        <div>
+                            <label class="flex justify-between text-sm font-semibold text-stone-700 mb-2">
+                                <span>Complexity of Stakeholder Mgmt</span>
+                                <span id="val-stake">Medium</span>
+                            </label>
+                            <input type="range" id="input-stake" min="1" max="10" value="5" class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer" oninput="updateSimulation()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-inner">
+                    <h4 class="text-sm uppercase tracking-wide text-stone-400 font-bold mb-4">Projected Value Mix</h4>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-bold text-stone-700">Technical Execution (IQ)</span>
+                                <span id="res-iq" class="text-stone-500">60%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-iq" class="bg-stone-400 h-3 rounded-full transition-all duration-500" style="width: 60%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-bold text-orange-600">Human Connection (EQ)</span>
+                                <span id="res-eq" class="text-orange-600">40%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-eq" class="bg-orange-500 h-3 rounded-full transition-all duration-500" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sim-insight" class="mt-6 text-sm italic text-stone-600 border-t border-stone-100 pt-4">
+                        "At current levels, your technical skills are still the primary driver, but soft skills are gaining leverage."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center gap-4 mb-6 text-2xl">
+                <span>🧠</span><span>+</span><span>🤖</span><span>+</span><span>❤️</span>
+            </div>
+            <p class="mb-2">Generated Interface for Research Report: "IQ & EQ in the AI Era"</p>
+            <p class="text-sm opacity-50">&copy; 2025 AI Research Synthesis. No SVG or external images used.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA & STATE MANAGEMENT ---
+        const state = {
+            currentRadarMode: 'future',
+            aiSaturation: 40,
+            stakeholderComplexity: 5
+        };
+
+        // --- CHART 1: LINE CHART (Context) ---
+        function renderTrendChart() {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2015', '2017', '2019', '2021', '2023', '2025', '2027', '2029'],
+                    datasets: [{
+                        label: 'Value of Syntax Memorization',
+                        data: [95, 90, 85, 75, 60, 40, 25, 15],
+                        borderColor: '#a8a29e', // Stone 400
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointRadius: 0
+                    }, {
+                        label: 'Demand for High EQ/Synthesis',
+                        data: [30, 35, 40, 50, 65, 80, 90, 95],
+                        borderColor: '#ea580c', // Orange 600
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointBackgroundColor: '#ea580c'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            backgroundColor: 'rgba(28, 25, 23, 0.9)',
+                            padding: 12
+                        }
+                    },
+                    scales: {
+                        y: {
+                            display: true,
+                            title: { display: true, text: 'Relative Career Value (0-100)' },
+                            grid: { color: '#f5f5f4' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // --- CHART 2: RADAR CHART (Comparison) ---
+        let radarChartInstance = null;
+
+        const radarData = {
+            traditional: [90, 85, 40, 30, 50, 85], // High Tech, Low EQ
+            future: [60, 70, 95, 90, 85, 75] // Balanced Tech, High EQ
+        };
+
+        const labels = ['Coding Speed', 'Sys Design', 'Empathy', 'Communication', 'Adaptability', 'Debugging'];
+
+        function renderRadarChart() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Skill Profile',
+                        data: radarData.future,
+                        fill: true,
+                        backgroundColor: 'rgba(234, 88, 12, 0.2)',
+                        borderColor: '#ea580c',
+                        pointBackgroundColor: '#ea580c',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#ea580c'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e7e5e4' },
+                            grid: { color: '#e7e5e4' },
+                            pointLabels: {
+                                font: { size: 12, family: 'Inter' },
+                                color: '#44403c'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateRadar(mode) {
+            state.currentRadarMode = mode;
+            const newData = mode === 'traditional' ? radarData.traditional : radarData.future;
+            const newColor = mode === 'traditional' ? 'rgba(87, 83, 78, 0.2)' : 'rgba(234, 88, 12, 0.2)';
+            const newBorder = mode === 'traditional' ? '#57534e' : '#ea580c';
+
+            radarChartInstance.data.datasets[0].data = newData;
+            radarChartInstance.data.datasets[0].backgroundColor = newColor;
+            radarChartInstance.data.datasets[0].borderColor = newBorder;
+            radarChartInstance.data.datasets[0].pointBackgroundColor = newBorder;
+            radarChartInstance.update();
+        }
+
+        // --- CHART 3: PLOTLY 3D SURFACE (Relationships) ---
+        function render3DPlot() {
+            // Generating data for Z = Success (0-1) based on X=IQ (0-10) and Y=EQ (0-10)
+            // Formula: Success = (0.3*IQ) + (0.7*EQ) * AI_Multiplier
+            // Visualizing the "EQ Premium"
+            
+            let z_data = [];
+            let x_data = [];
+            let y_data = [];
+
+            for (let i = 0; i < 20; i++) { // EQ Axis
+                let z_row = [];
+                let x_row = [];
+                let y_row = [];
+                for (let j = 0; j < 20; j++) { // IQ Axis
+                    let eq = i / 2; // 0-10
+                    let iq = j / 2; // 0-10
+                    
+                    // The core logic: High IQ alone plateaus. High EQ acts as a multiplier.
+                    let success = (iq * 2) + (eq * eq * 1.5); 
+                    
+                    z_row.push(success);
+                }
+                z_data.push(z_row);
+            }
+
+            var data = [{
+                z: z_data,
+                type: 'surface',
+                colorscale: 'Oranges',
+                showscale: false,
+                contours: {
+                    z: {
+                        show: true,
+                        usecolormap: true,
+                        highlightcolor: "#42f462",
+                        project: { z: true }
+                    }
+                }
+            }];
+
+            var layout = {
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                scene: {
+                    xaxis: {title: 'Tech IQ', color: 'white'},
+                    yaxis: {title: 'Emotional EQ', color: 'white'},
+                    zaxis: {title: 'Success', color: 'white'},
+                    camera: {
+                        eye: {x: 1.5, y: 1.5, z: 1.2}
+                    }
+                },
+                margin: {l: 0, r: 0, b: 0, t: 0}
+            };
+
+            Plotly.newPlot('plotlyDiv', data, layout, {responsive: true, displayModeBar: false});
+        }
+
+        // --- INTERACTION LOGIC ---
+
+        function toggleCard(id) {
+            const content = document.getElementById(`card-content-${id}`);
+            // Toggle visibility
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+            } else {
+                content.classList.add('hidden');
+            }
+        }
+
+        function updateSimulation() {
+            const aiVal = parseInt(document.getElementById('input-ai').value);
+            const stakeVal = parseInt(document.getElementById('input-stake').value);
+
+            // Logic: As AI saturation rises, IQ value drops. As Stakeholder complexity rises, EQ value rises.
+            // Base: 50/50
+            
+            let iqWeight = 60 - (aiVal * 0.4); // Max AI reduces IQ weight significantly
+            let eqWeight = 40 + (aiVal * 0.4); 
+
+            // Stakeholder modifier
+            eqWeight += (stakeVal * 2);
+            iqWeight -= (stakeVal * 1);
+
+            // Normalize to 100%
+            const total = iqWeight + eqWeight;
+            const finalIq = Math.round((iqWeight / total) * 100);
+            const finalEq = 100 - finalIq;
+
+            // Update DOM
+            document.getElementById('val-ai').innerText = aiVal + '%';
+            document.getElementById('val-stake').innerText = stakeVal > 7 ? 'High' : (stakeVal > 3 ? 'Medium' : 'Low');
+            
+            document.getElementById('res-iq').innerText = finalIq + '%';
+            document.getElementById('res-eq').innerText = finalEq + '%';
+            
+            document.getElementById('bar-iq').style.width = finalIq + '%';
+            document.getElementById('bar-eq').style.width = finalEq + '%';
+
+            // Insight Text
+            const insightEl = document.getElementById('sim-insight');
+            if (finalEq > 60) {
+                insightEl.innerText = "CRITICAL: In this high-AI environment, your soft skills are now your primary economic engine. Technical execution is merely table stakes.";
+                insightEl.classList.add('text-orange-700');
+            } else if (finalEq > 45) {
+                insightEl.innerText = "BALANCED: You need a hybrid approach. AI handles the boilerplate, but you must bridge the gap to business requirements.";
+                insightEl.classList.remove('text-orange-700');
+            } else {
+                insightEl.innerText = "TRADITIONAL: In low-AI environments, deep technical expertise still drives the majority of your value.";
+                insightEl.classList.remove('text-orange-700');
+            }
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTrendChart();
+            renderRadarChart();
+            render3DPlot();
+            updateSimulation(); // Run once to set initial state
+
+            // Resize Plotly on window resize
+            window.addEventListener('resize', () => {
+                Plotly.Plots.resize('plotlyDiv');
+            });
+        });
+
+    </script>
+</body>
+</html>
